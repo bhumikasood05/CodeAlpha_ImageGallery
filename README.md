@@ -10,7 +10,7 @@ No React, Bootstrap, Tailwind CSS, login walls, or external UI frameworks are us
 
 - **Status:** Not yet deployed to GitHub Pages.
 - Once published via **Settings → Pages** in your GitHub repository, add your verified live URL here:
-  `https://<your-username>.github.io/CodeAlpha_ImageGallery/`
+  `https://bhumikasood05.github.io/CodeAlpha_ImageGallery/`
 
 ---
 
@@ -78,7 +78,7 @@ CodeAlpha_ImageGallery/
 
 1. **Clone or download the repository:**
    ```bash
-   git clone https://github.com/<your-username>/CodeAlpha_ImageGallery.git
+   git clone https://github.com/bhumikasood05/CodeAlpha_ImageGallery.git
    cd CodeAlpha_ImageGallery
    ```
 
@@ -128,3 +128,7 @@ Local gallery assets combine cohesive editorial photography and curated open-lic
 ## Internship Attribution
 
 Developed as **Task 1 — Image Gallery** for the **CodeAlpha Frontend Development Internship**.
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
