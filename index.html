@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ObsidianFrame — A curated dark-mode masonry image gallery built with HTML5, CSS3, and Vanilla JavaScript for the CodeAlpha Frontend Development Internship.">
+  <meta name="description" content="ObsidianFrame — A Pinterest-inspired dark visual discovery gallery with instant search, clickable mood tags, local Saved boards, Similar Frames recommendations, and one-click downloads. Built with HTML5, CSS3, and Vanilla JavaScript.">
   <meta name="theme-color" content="#0b0d10">
-  <title>ObsidianFrame — Curated Visual Gallery</title>
+  <title>ObsidianFrame — Curated Visual Discovery Gallery</title>
 
   <!-- Editorial serif & clean UI sans-serif with graceful offline system fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,13 +31,13 @@
         </span>
         <span class="brand-text">
           <span class="brand-name">Obsidian<span class="brand-accent">Frame</span></span>
-          <span class="brand-tag">Visual Archive</span>
+          <span class="brand-tag">Visual Discovery</span>
         </span>
       </a>
 
       <!-- Search Bar -->
       <form class="search-bar" id="search-form" role="search" aria-label="Search photographs">
-        <label class="sr-only" for="search-input">Search by title, description, location, or category</label>
+        <label class="sr-only" for="search-input">Search by title, mood, tag, location, or category</label>
         <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-3.5-3.5"></path>
@@ -46,7 +46,7 @@
           type="search"
           id="search-input"
           class="search-input"
-          placeholder="Search title, mood, location, or category..."
+          placeholder="Search mood, #tag, title, location, or category..."
           autocomplete="off"
           spellcheck="false"
         >
@@ -64,40 +64,63 @@
         </button>
       </form>
 
-      <!-- Live Archive Count -->
-      <div class="header-meta" aria-label="Collection total">
-        <span class="meta-dot" aria-hidden="true"></span>
-        <span id="header-count">12 Works</span>
+      <!-- Live Saved Shortcut & Archive Count -->
+      <div class="header-actions">
+        <button
+          type="button"
+          class="header-saved-btn"
+          id="header-saved-btn"
+          aria-label="View saved frames"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Saved</span>
+          <span class="header-saved-count" id="header-saved-count">0</span>
+        </button>
+        <div class="header-meta" aria-label="Collection total">
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span id="header-count">18 Works</span>
+        </div>
       </div>
     </div>
   </header>
 
   <main id="gallery">
-    <!-- Hero Intro & Category Filter Bar -->
+    <!-- Hero Intro, Category Chips & Quick-Discovery Mood Tags -->
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Curated Photography Collection</p>
+        <p class="eyebrow">Visual Discovery &middot; No Login Required</p>
         <h1 class="hero-title" id="hero-title">
           Frames sculpted in <span class="hero-accent">shadow &amp; light.</span>
         </h1>
         <p class="hero-subtitle">
-          Explore twelve atmospheric studies spanning nature, architecture, technology, and travel.
-          Filter by discipline, search instantaneously, or open any frame in full view.
+          Discover curated studies across nature, architecture, technology, and travel.
+          Pin favorites directly in your browser, pivot by mood tags, explore similar frames,
+          and download full resolution with a single click.
         </p>
       </div>
 
-      <!-- Category Filter Chips (rendered/updated dynamically by script.js) -->
+      <!-- Category Filter Chips (rendered dynamically by script.js) -->
       <nav class="filter-bar" aria-label="Filter gallery by category">
         <div class="chip-group" id="category-filters" role="group" aria-label="Image categories">
-          <!-- Buttons injected cleanly by script.js from GALLERY_CATEGORIES -->
+          <!-- Buttons injected cleanly by script.js -->
         </div>
       </nav>
+
+      <!-- Pinterest-Style Quick Discovery Mood Tags -->
+      <div class="mood-bar" aria-label="Quick mood and tag discovery">
+        <span class="mood-label">Discover:</span>
+        <div class="mood-chips" id="mood-tags" role="group" aria-label="Popular tags">
+          <!-- Clickable #tag buttons injected cleanly by script.js -->
+        </div>
+      </div>
     </section>
 
     <!-- Results Status Strip -->
     <section class="results-bar container" aria-label="Gallery results summary">
       <p class="results-status" id="results-status" aria-live="polite" aria-atomic="true">
-        Showing all 12 photographs
+        Showing all 18 photographs
       </p>
       <button type="button" class="reset-link" id="reset-filters" hidden>
         Reset filters
@@ -112,11 +135,11 @@
 
       <noscript>
         <div class="noscript-note">
-          <p>JavaScript is required to render the interactive gallery, filters, and lightbox view.</p>
+          <p>JavaScript is required to render the interactive gallery, filters, saved boards, and lightbox view.</p>
         </div>
       </noscript>
 
-      <!-- Empty Search / Filter State -->
+      <!-- Empty Search / Filter / Saved State -->
       <div class="empty-state" id="empty-state" hidden role="status" aria-live="polite">
         <div class="empty-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -125,7 +148,7 @@
             <circle cx="9" cy="8.5" r="1.5"></circle>
           </svg>
         </div>
-        <h2 class="empty-title">No frames match your search</h2>
+        <h2 class="empty-title" id="empty-title">No frames match your search</h2>
         <p class="empty-text" id="empty-text">
           Try a different keyword or return to all categories.
         </p>
@@ -143,14 +166,15 @@
         <span class="brand-name">Obsidian<span class="brand-accent">Frame</span></span>
         <p class="footer-copy">
           Crafted with semantic HTML5, modern CSS3, and Vanilla JavaScript (ES6+).
-          Zero frameworks, zero external UI libraries.
+          Local Saved boards, zero login walls, zero frameworks.
         </p>
       </div>
 
       <div class="footer-shortcuts" aria-label="Keyboard shortcuts">
         <span class="shortcut-item"><kbd>/</kbd> Search</span>
+        <span class="shortcut-item"><kbd>S</kbd> Save</span>
         <span class="shortcut-item"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navigate</span>
-        <span class="shortcut-item"><kbd>Esc</kbd> Close preview</span>
+        <span class="shortcut-item"><kbd>Esc</kbd> Close</span>
       </div>
 
       <div class="footer-meta">
@@ -161,7 +185,7 @@
     </div>
   </footer>
 
-  <!-- Fullscreen Lightbox Modal -->
+  <!-- Fullscreen Lightbox Modal (with Save, Download, Clickable Tags & Similar Frames) -->
   <div
     class="lightbox"
     id="lightbox"
@@ -178,20 +202,50 @@
       <div class="lightbox-topbar">
         <div class="lightbox-meta-pills">
           <span class="lightbox-category" id="lightbox-category">Category</span>
-          <span class="lightbox-counter" id="lightbox-counter">01 / 12</span>
+          <span class="lightbox-counter" id="lightbox-counter">01 / 18</span>
         </div>
 
-        <button
-          type="button"
-          class="lightbox-icon-btn lightbox-close"
-          id="lightbox-close"
-          aria-label="Close lightbox (Escape)"
-          data-lightbox-close
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12"></path>
-          </svg>
-        </button>
+        <div class="lightbox-actions">
+          <button
+            type="button"
+            class="lightbox-action-btn"
+            id="lightbox-save"
+            aria-pressed="false"
+            aria-label="Save frame to collection (S)"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span id="lightbox-save-label">Save</span>
+          </button>
+
+          <a
+            class="lightbox-action-btn lightbox-download"
+            id="lightbox-download"
+            href=""
+            download=""
+            aria-label="Download full-resolution image"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download</span>
+          </a>
+
+          <button
+            type="button"
+            class="lightbox-icon-btn lightbox-close"
+            id="lightbox-close"
+            aria-label="Close lightbox (Escape)"
+            data-lightbox-close
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
       </div>
 
       <!-- Center Image Stage -->
@@ -221,8 +275,11 @@
             <div class="lightbox-caption-head">
               <h2 class="lightbox-title" id="lightbox-title">Image title</h2>
               <span class="lightbox-location" id="lightbox-location">Location</span>
+              <span class="lightbox-dimensions" id="lightbox-dimensions">1344 &times; 756</span>
             </div>
             <p class="lightbox-description" id="lightbox-description">Description</p>
+            <!-- Clickable #tag pills inside Lightbox -->
+            <div class="lightbox-tags" id="lightbox-tags" aria-label="Filter by tag"></div>
           </figcaption>
         </figure>
 
@@ -238,15 +295,21 @@
         </button>
       </div>
 
-      <!-- Bottom Hints -->
-      <div class="lightbox-footer-hint" aria-hidden="true">
-        <span><kbd>&larr;</kbd> Previous</span>
-        <span><kbd>&rarr;</kbd> Next</span>
-        <span><kbd>Esc</kbd> Close</span>
-        <span class="hint-desktop">Click outside to dismiss</span>
+      <!-- Pinterest-Style "Similar Frames" Discovery Strip -->
+      <div class="lightbox-related" id="lightbox-related-section" aria-label="Similar frames">
+        <div class="related-header">
+          <span class="related-label">Similar Frames</span>
+          <span class="related-hint">
+            <kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navigate &middot; <kbd>S</kbd> Save &middot; <kbd>Esc</kbd> Close
+          </span>
+        </div>
+        <div class="related-strip" id="lightbox-related"></div>
       </div>
     </div>
   </div>
+
+  <!-- Subtle Feedback Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
   <script src="script.js" defer></script>
 </body>
