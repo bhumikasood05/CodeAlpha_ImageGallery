@@ -62,7 +62,8 @@ No React, Bootstrap, Tailwind CSS, login walls, or external UI frameworks are us
 CodeAlpha_ImageGallery/
 │
 ├── assets/
-│   └── images/     # 18 local curated photographs (Nature, Architecture, Tech, Travel)
+│   ├── images/      # 18 local curated photographs (Nature, Architecture, Tech, Travel)
+│   └── screenshots/ # Desktop, masonry, Lightbox & mobile preview captures
 │
 ├── index.html      # Semantic page structure, mood tags, lightbox & toast
 ├── style.css       # Dark theme design system, masonry grid & responsive rules
@@ -95,11 +96,17 @@ No build step or `npm install` is required.
 
 ## Screenshots
 
-> Capture and store final screenshots in `assets/screenshots/` and link them here before submission.
+### Desktop Hero & Discovery Bar
+![ObsidianFrame Desktop Hero and Discovery Bar](assets/screenshots/desktop-hero.png)
 
-- **Desktop Masonry Gallery:** _Add screenshot_
-- **Fullscreen Lightbox with Similar Frames:** _Add screenshot_
-- **Saved Collection & Mobile View:** _Add screenshot_
+### Responsive Masonry Gallery
+![ObsidianFrame Masonry Grid with Save Overlay](assets/screenshots/desktop-masonry.png)
+
+### Fullscreen Lightbox with Tags & Similar Frames
+![ObsidianFrame Fullscreen Lightbox with Similar Frames](assets/screenshots/lightbox-preview.png)
+
+### Mobile Responsive Layout (`390 × 844`)
+<img src="assets/screenshots/mobile-view.png" alt="ObsidianFrame Mobile Responsive Layout" width="320">
 
 ---
 
